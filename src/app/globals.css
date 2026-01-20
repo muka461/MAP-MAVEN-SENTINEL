@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #050505;
+  --color-foreground: rgba(255, 255, 255, 0.9);
+  --color-muted: rgba(255, 255, 255, 0.6);
+  --font-sans: "Inter", "San Francisco", sans-serif;
+}
+
+:root {
+  --background: #050505;
+  --foreground: rgba(255, 255, 255, 0.9);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
+
+@layer utilities {
+  .text-neon-green {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(50, 255, 126, 0.6), 0 0 20px rgba(50, 255, 126, 0.4), 0 0 40px rgba(50, 255, 126, 0.2);
+  }
+
+  .glass-card {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    border: 2px solid #39FF14;
+    box-shadow:
+      0 0 25px rgba(57, 255, 20, 0.3),
+      inset 0 0 20px rgba(57, 255, 20, 0.1);
+  }
+
+  .glass-card-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-card-glow::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 20px rgba(50, 255, 126, 0.2);
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  .glass-card-glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(50, 255, 126, 0.6), transparent 40%, transparent 60%, rgba(50, 255, 126, 0.3));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  .bg-radial-glow {
+    background: radial-gradient(circle at center, rgba(50, 255, 126, 0.2) 0%, transparent 70%);
+  }
+}
